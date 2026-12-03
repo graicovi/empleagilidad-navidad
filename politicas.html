@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de privacidad y consentimientos de la campaña Regala un empleo — Empleagilidad.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Empleagilidad | Privacidad · Regala un empleo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#151515; --muted:#676767; --line:#e6e6e6; --soft:#f7f7f5; --orange:#e85d0c; --orange-soft:#fff1e7; --focus:#1d6fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:Geist,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    button,input { font:inherit; }
+    .skip { position:absolute; top:-4rem; left:1rem; z-index:5; padding:.7rem 1rem; background:#fff; } .skip:focus { top:1rem; }
+    .shell { width:min(1200px, calc(100% - 48px)); margin:0 auto; }
+    .masthead { border-bottom:1px solid var(--line); background:#fff; }
+    .masthead .shell { display:flex; align-items:center; justify-content:space-between; min-height:82px; }
+    .brand { display:inline-flex; align-items:center; text-decoration:none; }
+    .brand img { display:block; width:min(212px, 52vw); height:auto; }
+    .back { color:#a44208; font-size:13px; font-weight:700; text-decoration:none; }
+    .hero { padding:58px 0 35px; border-bottom:1px solid var(--line); }
+    .eyebrow { margin:0 0 13px; color:var(--orange); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:760px; margin:0; font-family:"Playfair Display",Georgia,serif; font-size:clamp(38px,5vw,66px); letter-spacing:-.065em; line-height:.98; }
+    .intro { max-width:670px; margin:20px 0 0; color:var(--muted); font-size:17px; line-height:1.65; }
+    .tabbar-wrap { position:sticky; top:0; z-index:3; border-bottom:1px solid var(--line); background:rgba(255,255,255,.94); backdrop-filter:blur(14px); }
+    .tabbar { display:flex; gap:4px; overflow:auto; padding:12px 0; scrollbar-width:none; }
+    .tab { flex:0 0 auto; padding:10px 15px; border:1px solid transparent; border-radius:9px; color:#5d5d5d; background:transparent; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab:hover { color:var(--ink); background:var(--soft); }
+    .tab[aria-selected="true"] { border-color:#f2d6c4; color:#a44208; background:var(--orange-soft); }
+    .layout { display:grid; grid-template-columns:236px minmax(0,1fr); gap:58px; padding:45px 0 72px; }
+    .toc { position:sticky; top:72px; align-self:start; }
+    .toc small { display:block; margin:0 0 13px; color:#999; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .toc a { display:block; padding:8px 0 8px 14px; border-left:1px solid var(--line); color:#777; font-size:12px; line-height:1.3; text-decoration:none; }
+    .toc a:hover,.toc a:focus { border-color:var(--orange); color:var(--ink); }
+    .panel { display:none; max-width:790px; }
+    .panel.is-active { display:block; animation:fade .22s ease-out; }
+    @keyframes fade { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    .panel h2 { margin:0 0 12px; font-family:"Playfair Display",Georgia,serif; font-size:36px; letter-spacing:-.045em; }
+    .panel-lead { margin:0 0 38px; color:var(--muted); font-size:16px; line-height:1.65; }
+    .policy-section { padding:30px 0; border-top:1px solid var(--line); scroll-margin-top:116px; }
+    .policy-section h3 { margin:0 0 13px; font-size:18px; letter-spacing:-.02em; }
+    .policy-section p,.policy-section li { color:#424242; font-size:15px; line-height:1.7; }
+    .policy-section p { margin:0 0 13px; }
+    .policy-section ul { margin:12px 0; padding-left:21px; }
+    .policy-section li + li { margin-top:6px; }
+    .notice { margin:24px 0; padding:17px 19px; border-left:3px solid var(--orange); color:#51493f; background:var(--orange-soft); font-size:14px; line-height:1.55; }
+    .contact-card { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:28px; padding:23px; border:1px solid var(--line); border-radius:13px; background:var(--soft); }
+    .contact-card strong { display:block; margin-bottom:5px; font-size:14px; }.contact-card p { margin:0; font-size:13px; }.contact-card a { color:#a44208; font-size:14px; font-weight:700; }
+    .consent { margin:16px 0; padding:21px 22px; border:1px solid var(--line); border-radius:13px; background:#fff; }
+    .consent__tag { display:inline-block; margin-bottom:8px; padding:4px 8px; border-radius:4px; color:#a44208; background:var(--orange-soft); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .consent h3 { margin:0 0 8px; font-size:17px; }.consent p { margin:0; color:#525252; font-size:14px; line-height:1.6; }
+    .acceptance { margin-top:30px; padding:22px; border-radius:13px; background:var(--ink); color:#fff; }.acceptance h3 { margin:0 0 8px; font-size:17px; }.acceptance p { margin:0; color:#d8d8d8; font-size:14px; line-height:1.6; }
+    footer { padding:30px 0; border-top:1px solid var(--line); color:#777; font-size:12px; } footer .shell { display:flex; justify-content:space-between; gap:20px; } footer a { text-decoration:none; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    @media (max-width:760px) { .shell{width:min(100% - 34px, 1200px)} .masthead .shell{min-height:68px}.hero{padding:42px 0 28px}.layout{grid-template-columns:1fr;gap:30px;padding-top:30px}.toc{position:static;display:flex;gap:13px;overflow:auto}.toc small{display:none}.toc a{flex:0 0 auto;padding:5px 0;border:0;text-decoration:underline}.panel h2{font-size:30px}.contact-card,footer .shell{align-items:flex-start;flex-direction:column}.intro{font-size:16px} }
+    @media (max-width:760px) { .tabbar{flex-wrap:wrap;overflow:visible;gap:6px;padding:10px 0} .tab{padding:8px 11px;font-size:12px} }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="Empleagilidad, volver a Regala un empleo"><img src="logo-empleagilidad.svg" alt="Empleagilidad"></a>
+      <a class="back" href="./">← Volver a Regala un empleo</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero"><div class="shell"><p class="eyebrow">Campaña Regala un empleo · Doctor CV SAC</p><h1>Tu regalo, tus datos,<br>con total claridad.</h1><p class="intro">Aquí te explicamos qué datos recogemos cuando armas una tarjeta de regalo del libro Empleagilidad, para qué los usamos y cómo puedes ejercer tus derechos.</p></div></section>
+    <div class="tabbar-wrap"><div class="shell"><div class="tabbar" role="tablist" aria-label="Secciones de políticas"><button class="tab" role="tab" id="tab-privacidad" aria-controls="privacidad" aria-selected="true" tabindex="0">Política de privacidad</button><button class="tab" role="tab" id="tab-consentimientos" aria-controls="consentimientos" aria-selected="false" tabindex="-1">Consentimiento</button></div></div></div>
+    <div class="shell layout" id="contenido">
+      <nav class="toc" aria-label="Índice de la sección"><small>En esta sección</small><div id="toc-links"></div></nav>
+
+      <section class="panel is-active" id="privacidad" role="tabpanel" aria-labelledby="tab-privacidad">
+        <h2>Política de privacidad</h2><p class="panel-lead">Aplica a la página "Regala un empleo" y a las comunicaciones de la campaña de Navidad 2026.</p>
+        <section class="policy-section" data-title="Responsable y normativa"><h3>1. Responsable y normativa</h3><p><strong>Doctor CV SAC</strong>, RUC <strong>20603883382</strong>, con domicilio en Jirón Tomasal 820, Departamento 604D, Santiago de Surco, Lima, Perú, es responsable del tratamiento de los datos personales recopilados en esta página. El tratamiento se realiza conforme a la Ley N.º 29733, Ley de Protección de Datos Personales, su reglamento y demás normativa peruana aplicable.</p></section>
+        <section class="policy-section" data-title="Datos que recopilamos"><h3>2. Datos que recopilamos</h3><p>Cuando presionas "Descargar tarjeta" o "Compartir", registramos únicamente:</p><ul><li>Tu nombre (campo "De") y tu <strong>correo electrónico</strong>.</li><li>El nombre de la persona a quien le regalas el libro (campo "Para").</li><li>La versión del libro que piensas regalar (digital o física).</li></ul><div class="notice">El <strong>mensaje</strong> que escribes en la tarjeta y la imagen de la tarjeta se generan en tu propio navegador y <strong>no se envían ni se guardan</strong> en nuestros sistemas.</div><p>Al nombre de la persona que recibe el regalo solo lo usamos para personalizar los correos que te enviamos a ti. No le escribimos ni lo compartimos con terceros.</p></section>
+        <section class="policy-section" data-title="Para qué los usamos"><h3>3. Finalidades</h3><ul><li>Enviarte ideas para acompañar tu regalo e información sobre el libro Empleagilidad y dónde comprarlo.</li><li>Enviarte recordatorios relacionados con la campaña de Navidad 2026.</li><li>Medir de forma agregada el funcionamiento de la campaña y mejorarla.</li><li>Atender consultas y solicitudes sobre tus datos personales.</li></ul></section>
+        <section class="policy-section" data-title="Compras en Amazon"><h3>4. Compras en Amazon</h3><p>La compra del libro se realiza directamente en Amazon. Doctor CV SAC no recibe ni almacena tus datos de pago ni de envío; esos datos se rigen por las políticas de Amazon.</p></section>
+        <section class="policy-section" data-title="Acceso y transferencias"><h3>5. Acceso y transferencias</h3><p>El acceso estará limitado al equipo autorizado de Doctor CV SAC y a los proveedores necesarios para operar la campaña: <strong>ActiveCampaign</strong> (gestión de contactos y envío de correos) y <strong>GitHub Pages</strong> (alojamiento de la página). Estas plataformas pueden procesar datos fuera del Perú; procuramos utilizar proveedores con medidas adecuadas de seguridad y confidencialidad.</p><p>No vendemos tus datos personales.</p></section>
+        <section class="policy-section" data-title="Conservación y seguridad"><h3>6. Conservación y seguridad</h3><p>Conservamos tus datos mientras mantengas tu suscripción o hasta que solicites su eliminación, y por el tiempo adicional que exijan obligaciones legales. Puedes darte de baja en cualquier momento con el enlace que aparece al pie de cada correo.</p><p>Adoptamos medidas razonables para prevenir accesos no autorizados, pérdida, alteración, divulgación o uso indebido. Ningún sistema tecnológico puede garantizar seguridad absoluta.</p></section>
+        <section class="policy-section" data-title="Tus derechos"><h3>7. Tus derechos</h3><p>Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición y los demás que correspondan. Escribe a <a href="mailto:contacto@empleagilidad.com">contacto@empleagilidad.com</a> indicando tu nombre completo, documento de identidad, solicitud concreta e información para verificar tu identidad. Responderemos dentro de los plazos establecidos por la normativa aplicable.</p><div class="contact-card"><div><strong>Canal de privacidad y derechos ARCO</strong><p>Para solicitudes de acceso, rectificación, cancelación u oposición.</p></div><a href="mailto:contacto@empleagilidad.com">contacto@empleagilidad.com</a></div></section>
+        <section class="policy-section" data-title="Cambios"><h3>8. Cambios a esta política</h3><p>Podremos actualizar esta política por razones operativas, legales o de mejora. Las modificaciones relevantes serán comunicadas por los canales disponibles y, cuando corresponda, requerirán una nueva aceptación.</p></section>
+      </section>
+
+      <section class="panel" id="consentimientos" role="tabpanel" aria-labelledby="tab-consentimientos" hidden="">
+        <h2>Consentimiento</h2><p class="panel-lead">Para descargar o compartir tu tarjeta te pedimos una sola autorización.</p>
+        <article class="consent"><span class="consent__tag">Obligatorio</span><h3>Privacidad y comunicaciones de la campaña</h3><p>Acepto la Política de Privacidad y autorizo a Doctor CV SAC a enviarme por correo electrónico ideas para mi regalo e información sobre el libro Empleagilidad.</p></article>
+        <div class="acceptance"><h3>Tu control sobre los permisos</h3><p>Puedes retirar tu autorización en cualquier momento con el enlace de baja de cada correo o escribiendo a contacto@empleagilidad.com.</p></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell"><span>© 2026 Doctor CV SAC · Empleagilidad</span><a href="mailto:contacto@empleagilidad.com">contacto@empleagilidad.com</a></div></footer>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const toc = document.querySelector('#toc-links');
+      function populateToc(panel) { toc.replaceChildren(); panel.querySelectorAll('.policy-section').forEach((section, index) => { const id = `${panel.id}-section-${index + 1}`; section.id = id; const link = document.createElement('a'); link.href = `#${id}`; link.textContent = section.dataset.title; toc.append(link); }); }
+      function activate(tab, focus = false) { const panel = document.getElementById(tab.getAttribute('aria-controls')); tabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', selected); item.tabIndex = selected ? 0 : -1; }); panels.forEach(item => { const selected = item === panel; item.hidden = !selected; item.classList.toggle('is-active', selected); }); populateToc(panel); if (focus) tab.focus(); }
+      tabs.forEach((tab, index) => { tab.addEventListener('click', () => activate(tab)); tab.addEventListener('keydown', event => { if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return; event.preventDefault(); let next = index; if (event.key === 'ArrowRight') next = (index + 1) % tabs.length; if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length; if (event.key === 'Home') next = 0; if (event.key === 'End') next = tabs.length - 1; activate(tabs[next], true); }); });
+      const initial = document.querySelector(`[aria-controls="${location.hash.slice(1)}"]`) || tabs[0]; activate(initial); window.requestAnimationFrame(() => window.scrollTo(0, 0));
+    })();
+  </script>
+</body></html>

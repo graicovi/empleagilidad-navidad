@@ -9,6 +9,16 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#8B1E24" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://graicovi.github.io/empleagilidad-navidad/" />
+  <meta property="og:title" content="Regala un empleo — Empleagilidad" />
+  <meta property="og:description" content="Bueno, casi. Le regalas el método para conseguirlo. Arma su tarjeta de regalo y descárgala gratis." />
+  <meta property="og:image" content="https://graicovi.github.io/empleagilidad-navidad/og-regala-un-empleo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_LA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://graicovi.github.io/empleagilidad-navidad/og-regala-un-empleo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -182,6 +192,12 @@
     .cm-form input:focus, .cm-form textarea:focus { outline: none; border-color: var(--crimson); }
     .chips { display: grid; gap: .5rem; }
     .cm-note { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--muted); }
+    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .consent-check { display: flex !important; gap: .7rem; align-items: flex-start; font-weight: 400 !important; font-size: .88rem !important; line-height: 1.45; color: var(--muted); cursor: pointer; }
+    .consent-check input { margin-top: .2rem; width: 18px; height: 18px; accent-color: var(--crimson); flex: 0 0 auto; }
+    .consent-check a { color: var(--crimson); font-weight: 600; }
+    .consent-check.err span { color: #C62828; }
+    .cm-status { min-height: 1.2em; font-size: .92rem; font-weight: 600; color: #2E7D4F; margin: 0; }
     .cm-help { font-weight: 400; font-size: .8rem; color: var(--muted); }
     .cm-form input.err { border-color: #C62828; box-shadow: 0 0 0 3px rgba(198,40,40,.12); }
     .opts { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -424,7 +440,7 @@
           <label>Para<input id="cm-para" maxlength="28" placeholder="Nombre de quien lo recibe"></label>
           <label>De<input id="cm-de" maxlength="28" placeholder="Tu nombre"></label>
           <label>Tu correo<input id="cm-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
-            <small class="cm-help">Te enviaremos una copia de la tarjeta y novedades del libro.</small></label>
+            <small class="cm-help">Te enviaremos ideas para acompañar tu regalo.</small></label>
           <label>Mensaje<textarea id="cm-msg" maxlength="180" rows="4" placeholder="Escribe tu mensaje o elige uno de abajo"></textarea></label>
           <div class="chips">
             <button type="button" class="chip">Yo ya sé lo que vales. Este libro es para que el mundo también lo sepa.</button>
@@ -432,6 +448,10 @@
             <button type="button" class="chip">No te regalo un empleo (todavía). Te regalo el método para conseguirlo.</button>
             <button type="button" class="chip">Porque yo creo en ti.</button>
           </div>
+          <div class="hp" aria-hidden="true"><label>No llenar<input id="cm-web" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent-check"><input type="checkbox" id="cm-ok" required>
+            <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">Política de Privacidad</a> y autorizo a Doctor CV SAC a enviarme por correo ideas para mi regalo e información sobre el libro.</span></label>
+          <p class="cm-status" id="cm-status" role="status" aria-live="polite"></p>
           <div class="cm-actions">
             <button type="button" class="btn" id="cm-download">Descargar tarjeta</button>
             <button type="button" class="btn btn-ghost" id="cm-share" hidden>Compartir</button>
@@ -454,7 +474,7 @@
 
   <footer>
     <img src="logo-empleagilidad.svg" alt="Empleagilidad" class="footer-logo">
-    <p><strong>Empleagilidad</strong> · Giancarlo Raicovi · <a href="https://empleagilidad.com">empleagilidad.com</a></p>
+    <p><strong>Empleagilidad</strong> · Giancarlo Raicovi · <a href="https://empleagilidad.com">empleagilidad.com</a> · <a href="politicas.html">Política de privacidad</a></p>
   </footer>
 
 
@@ -579,16 +599,48 @@
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
       const fileName = () => 'tarjeta-empleagilidad' + (para.value.trim() ? '-' + para.value.trim().toLowerCase().replace(/\s+/g, '-') : '') + '.png';
       const email = document.getElementById('cm-email');
+      const ok = document.getElementById('cm-ok'), okLabel = ok.closest('label');
+      const hp = document.getElementById('cm-web'), status = document.getElementById('cm-status');
+      const t0 = Date.now();
+      let sentFor = '';
       email.addEventListener('input', () => email.classList.remove('err'));
+      ok.addEventListener('change', () => okLabel.classList.remove('err'));
+
+      // Valida correo y consentimiento antes de descargar o compartir
+      function valid() {
+        if (!email.checkValidity() || !email.value.trim()) { email.classList.add('err'); email.focus(); email.reportValidity(); return false; }
+        if (!ok.checked) { okLabel.classList.add('err'); ok.focus(); ok.reportValidity(); return false; }
+        return true;
+      }
+
+      // Registro en ActiveCampaign (formulario 46 → lista "Navidad 2026 – Regala un empleo")
+      function sendLead() {
+        const mail = email.value.trim().toLowerCase();
+        if (hp.value || Date.now() - t0 < 3000 || sentFor === mail) return;   // anti-bots y sin duplicados
+        sentFor = mail;
+        const fd = new URLSearchParams({
+          u: '46', f: '46', s: '', c: '0', m: '0', act: 'sub', v: '2',
+          firstname: de.value.trim(), email: mail,
+          'field[124]': para.value.trim(),
+          'field[125]': document.querySelector('input[name=cm-ver]:checked').value
+        });
+        fetch('https://doctor-cv.activehosted.com/proc.php', { method: 'POST', mode: 'no-cors', body: fd }).catch(() => {});
+        status.textContent = '¡Listo! Pronto te escribiremos con ideas para acompañar tu regalo. 🎁';
+      }
+
       document.getElementById('cm-download').addEventListener('click', () => {
-        if (!email.checkValidity() || !email.value.trim()) { email.classList.add('err'); email.focus(); email.reportValidity(); return; }
-        // TODO: enviar email + datos a ActiveCampaign cuando se conecte
+        if (!valid()) return;
+        sendLead();
         draw(); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
       });
       const share = document.getElementById('cm-share');
       if (navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })) {
         share.hidden = false;
-        share.addEventListener('click', () => (!email.checkValidity() || !email.value.trim()) ? (email.classList.add('err'), email.focus(), email.reportValidity()) : cv.toBlob(b => navigator.share({ files: [new File([b], fileName(), { type: 'image/png' })], text: '🎁' }).catch(() => {})));
+        share.addEventListener('click', () => {
+          if (!valid()) return;
+          sendLead();
+          cv.toBlob(b => navigator.share({ files: [new File([b], fileName(), { type: 'image/png' })], text: '🎁' }).catch(() => {}));
+        });
       }
     })();
   </script>
