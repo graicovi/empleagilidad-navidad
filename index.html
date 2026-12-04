@@ -448,8 +448,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label class="opt sw"><input type="radio" name="cm-bg" value="rojo"><span><i style="background:#8B1E24"></i>Rojo</span></label>
             <label class="opt sw"><input type="radio" name="cm-bg" value="crema"><span><i style="background:#F5F3EE"></i>Crema</span></label>
           </fieldset>
-          <label>Para<input id="cm-para" maxlength="28" placeholder="Nombre de quien lo recibe"></label>
-          <label>De<input id="cm-de" maxlength="28" placeholder="Tu nombre"></label>
+          <label>Para<input id="cm-para" maxlength="28" required placeholder="Nombre de quien lo recibe"></label>
+          <label>De<input id="cm-de" maxlength="28" required placeholder="Tu nombre"></label>
           <label>Tu correo<input id="cm-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
             <small class="cm-help">Te enviaremos ideas para acompañar tu regalo.</small></label>
           <label>Mensaje<textarea id="cm-msg" maxlength="180" rows="4" placeholder="Escribe tu mensaje o elige uno de abajo"></textarea></label>
@@ -614,11 +614,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const hp = document.getElementById('cm-web'), status = document.getElementById('cm-status');
       const t0 = Date.now();
       let sentFor = '';
-      email.addEventListener('input', () => email.classList.remove('err'));
+      [email, para, de].forEach(f => f.addEventListener('input', () => f.classList.remove('err')));
       ok.addEventListener('change', () => okLabel.classList.remove('err'));
 
       // Valida correo y consentimiento antes de descargar o compartir
       function valid() {
+        for (const f of [para, de]) if (!f.value.trim()) { f.classList.add('err'); f.focus(); f.reportValidity(); return false; }
         if (!email.checkValidity() || !email.value.trim()) { email.classList.add('err'); email.focus(); email.reportValidity(); return false; }
         if (!ok.checked) { okLabel.classList.add('err'); ok.focus(); ok.reportValidity(); return false; }
         return true;
