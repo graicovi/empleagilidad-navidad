@@ -625,14 +625,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         return true;
       }
 
-      // Registro en ActiveCampaign (formulario 46 → lista "Navidad 2026 – Regala un empleo")
+      // Registro en ActiveCampaign (formulario 47 → lista "Navidad 2026 – Regala un empleo")
       function sendLead() {
         const mail = email.value.trim().toLowerCase();
         if (hp.value || Date.now() - t0 < 3000 || sentFor === mail) return;   // anti-bots y sin duplicados
         sentFor = mail;
         const fd = new URLSearchParams({
-          u: '46', f: '46', s: '', c: '0', m: '0', act: 'sub', v: '2',
-          firstname: de.value.trim(), email: mail,
+          u: '47', f: '47', s: '', c: '0', m: '0', act: 'sub', v: '2',
+          email: mail, 'field[126]': de.value.trim(),
           'field[124]': para.value.trim(),
           'field[125]': document.querySelector('input[name=cm-ver]:checked').value
         });
