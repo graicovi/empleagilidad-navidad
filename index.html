@@ -135,8 +135,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     p.lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--muted); }
 
     /* Para quién */
-    .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 1rem; }
-    .q { all: unset; cursor: pointer; display: block; perspective: 1200px; min-height: 360px; }
+    .questions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-bottom: 1rem; }
+    .q { all: unset; cursor: pointer; display: block; perspective: 1200px; min-height: 300px; }
     .q:focus-visible { outline: 3px solid var(--crimson); outline-offset: 4px; border-radius: 18px; }
     .q-inner { position: relative; display: block; height: 100%; min-height: inherit; transform-style: preserve-3d;
       transition: transform .8s cubic-bezier(.22,1,.36,1); }
@@ -156,6 +156,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .reveal.visible .q { opacity: 1; transform: none; }
     .reveal.visible .q:nth-child(2) { transition-delay: .18s; }
     .reveal.visible .q:nth-child(3) { transition-delay: .36s; }
+    .reveal.visible .q:nth-child(4) { transition-delay: .54s; }
     .reveal.visible .q:hover { transform: translateY(-6px); }
     @media (max-width: 719px) {
       .questions { grid-template-columns: 1fr; gap: .9rem; }
@@ -185,6 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .format ul { list-style: none; display: grid; gap: .6rem; }
     .format li { padding-left: 1.4rem; position: relative; }
     .format li::before { content: "✓"; position: absolute; left: 0; color: var(--crimson); font-weight: 700; }
+    .f-note { margin-top: 1.2rem; font-size: .85rem; line-height: 1.5; color: var(--muted); }
     .f-bonus { margin-top: 1.2rem; padding: .9rem 1rem; background: #F8F3E6; border-radius: 10px; font-size: .95rem; line-height: 1.5; }
     .f-bonus a { color: var(--crimson); font-weight: 600; }
     .formats-note { margin-top: 1.6rem; font-size: 1.1rem; text-align: center; }
@@ -198,8 +200,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: 1.5px solid #D8D2C4; border-radius: 10px; background: #fff; resize: vertical; }
     .cm-form input:focus, .cm-form textarea:focus { outline: none; border-color: var(--crimson); }
     .chips { display: grid; gap: .5rem; }
+    .cm-bonus { width: 100%; margin: .3rem 0 0; font-size: .82rem; line-height: 1.45; color: var(--muted); }
+    .cm-bonus a { color: var(--crimson); font-weight: 600; }
     .cm-note { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--muted); }
-    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .hp { position: absolute !important; left: -9999px !important; top: auto; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
     .consent-check { display: flex !important; gap: .7rem; align-items: flex-start; font-weight: 400 !important; font-size: .88rem !important; line-height: 1.45; color: var(--muted); cursor: pointer; }
     .consent-check input { margin-top: .2rem; width: 18px; height: 18px; accent-color: var(--crimson); flex: 0 0 auto; }
     .consent-check a { color: var(--crimson); font-weight: 600; }
@@ -270,6 +274,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
     .closing p.soft { color: var(--muted); }
     .closing .btn { margin-top: 2.4rem; }
+    .closing p.more { font-family: 'Inter', sans-serif; text-transform: none; font-size: 1rem; margin-top: 1.4rem; }
+    .closing p.more a { color: var(--crimson); font-weight: 600; }
 
     footer { text-align: center; padding: 2rem 1.5rem 6rem; font-size: .9rem; color: var(--muted);
       border-top: 1px solid #DDD8CD; }
@@ -364,6 +370,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="q-face q-back"><span class="q-text">Le da un camino claro, paso a paso, para recuperar el control de su búsqueda.</span><span class="q-hint">← Volver</span></span>
           </span>
         </button>
+        <button type="button" class="q" aria-pressed="false">
+          <span class="q-inner">
+            <span class="q-face q-front"><span class="q-ico">🔄</span><span class="q-text">¿A alguien que tiene trabajo, pero siente que se estancó o quiere dar el siguiente paso?</span><span class="q-hint">Toca para ver ›</span></span>
+            <span class="q-face q-back"><span class="q-text">Le da un sistema concreto para actualizar su dirección y sostener su visibilidad sin esperar a que llegue una crisis.</span><span class="q-hint">← Volver</span></span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -403,6 +415,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li>La lee en Kindle, celular, tablet o computadora.</li>
             <li>Perfecta si el regalo es de último minuto.</li>
           </ul>
+          <p class="f-note"><strong>Nota:</strong> si Amazon no habilita la opción "Comprar para otros" en tu país para ebooks, puedes regalar una tarjeta de regalo de Amazon por el monto del libro digital o elegir la versión física y entregarle hoy mismo el acceso digital de 7 días.</p>
         </div>
         <div class="format">
           <div class="f-tag">Versión física</div>
@@ -442,6 +455,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <fieldset class="opts"><legend>¿Qué versión vas a regalar?</legend>
             <label class="opt"><input type="radio" name="cm-ver" value="digital" checked><span>📱 Digital</span></label>
             <label class="opt"><input type="radio" name="cm-ver" value="fisica"><span>📖 Física</span></label>
+            <p class="cm-bonus" id="cm-bonus" hidden>📩 Bonus: escríbenos a <a href="mailto:contacto@empleagilidad.com">contacto@empleagilidad.com</a> con una captura de tu compra y te damos 7 días de acceso a la versión digital mientras llega el libro.</p>
           </fieldset>
           <fieldset class="opts"><legend>Fondo de la tarjeta</legend>
             <label class="opt sw"><input type="radio" name="cm-bg" value="verde" checked><span><i style="background:#1F4D36"></i>Verde</span></label>
@@ -459,7 +473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <button type="button" class="chip">No te regalo un empleo (todavía). Te regalo el método para conseguirlo.</button>
             <button type="button" class="chip">Porque yo creo en ti.</button>
           </div>
-          <div class="hp" aria-hidden="true"><label>No llenar<input id="cm-web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="hp" aria-hidden="true"><label for="cm-web">No llenar</label><input id="cm-web" name="cm-web" type="text" tabindex="-1" autocomplete="off"></div>
           <label class="consent-check"><input type="checkbox" id="cm-ok" required>
             <span>Acepto la <a href="politicas.html" target="_blank" rel="noopener">Política de Privacidad</a> y autorizo a Doctor CV SAC a enviarme por correo ideas para mi regalo e información sobre el libro.</span></label>
           <p class="cm-status" id="cm-status" role="status" aria-live="polite"></p>
@@ -480,6 +494,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="soft s1">Hay regalos que se usan una vez.</p>
       <p class="s2">Y hay regalos que cambian el próximo año de alguien.</p>
       <a href="https://www.amazon.com/-/es/dp/B0HKGQ13J8/" target="_blank" rel="noopener" class="btn s3">Regala un empleo (casi)</a>
+      <p class="s3 more"><a href="https://empleagilidad.com" target="_blank" rel="noopener">Ver detalles del libro en empleagilidad.com</a></p>
     </div>
   </section>
 
@@ -600,6 +615,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (L.complete) { const lw = 290, lh = lw * 187 / 1206; ctx.drawImage(L, (W - lw)/2, H - 140, lw, lh); }
       }
       document.querySelectorAll('input[name=cm-bg], input[name=cm-ver]').forEach(i => i.addEventListener('change', draw));
+      document.querySelectorAll('input[name=cm-ver]').forEach(i => i.addEventListener('change', () => { document.getElementById('cm-bonus').hidden = document.querySelector('input[name=cm-ver]:checked').value !== 'fisica'; }));
       logoL.onload = draw;
       [para, de, msg].forEach(i => i.addEventListener('input', draw));
       document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
